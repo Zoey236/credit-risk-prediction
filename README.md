@@ -1,117 +1,156 @@
-Loan Eligibility and Credit Risk Prediction System
+# Credit Risk Prediction System
 
-Project Overview
+A Streamlit machine learning application that predicts the likely loan approval outcome for an applicant using historical loan application data.
 
-The Loan Eligibility and Credit Risk Prediction System is a machine learning application developed to predict loan approval outcomes based on applicant information.
+## Live Application
 
-The project explores how machine learning algorithms can analyse historical loan application data, identify patterns and support loan eligibility assessment.
+[Open the Credit Risk Prediction App](https://credit-risk-prediction-mzu2vhibmwvcemgdgxvpra.streamlit.app/)
 
-The system provides an interactive interface where users can enter applicant information and receive a prediction of whether an application is likely to be approved or rejected.
+## Project Overview
 
-Problem Statement
+The Credit Risk Prediction System helps demonstrate how applicant, demographic and financial information can be used to estimate whether a loan application is likely to be approved or not approved.
 
-Loan application assessment involves analysing different applicant characteristics before making an approval decision. Manual assessment can be time-consuming and may involve inconsistent decision-making.
+The application loads a trained classification model and provides a simple interface where users enter applicant details and receive an immediate prediction.
 
-This project explores the use of machine learning to identify patterns in historical loan application records and automate the prediction of loan approval outcomes.
+> This application predicts patterns associated with historical loan approval decisions. It does not determine a borrower's actual creditworthiness or guarantee a real lending outcome.
 
-Project Objectives
+## Features
 
-- Explore and understand a loan application dataset.
-- Clean and prepare the data for machine learning.
-- Perform exploratory data analysis to identify relevant patterns.
-- Apply feature engineering and preprocessing techniques.
-- Train and compare multiple classification algorithms.
-- Evaluate model performance using appropriate classification metrics.
-- Develop and deploy an interactive loan prediction application.
+- Interactive applicant information form
+- Personal and financial information inputs
+- Machine learning-based loan eligibility prediction
+- Clear approved or not-approved result display
+- Informational notice explaining that the prediction is experimental
+- Deployed as an accessible Streamlit web application
 
-Technologies Used
+## Applicant Information
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Seaborn
-- Streamlit
-- Joblib
+### Personal Information
 
-Machine Learning Models
+- Gender: Male or Female
+- Marital status: Married or Not Married
+- Number of dependents: 0, 1, 2 or 3
+- Education: Graduate or Not Graduate
+- Employment status: Self-employed or Not Self-employed
+- Property area: Urban, Semiurban or Rural
 
-Three classification algorithms were implemented and compared:
+### Financial Information
+
+- Applicant income
+- Co-applicant income
+- Loan amount
+- Loan term in months
+- Credit history: Yes or No
+
+## Prediction Output
+
+After submitting the form, the application displays one of two possible outcomes:
+
+- **Loan Approved** — the model predicts approval based on historical patterns.
+- **Loan Not Approved** — the model predicts rejection based on historical patterns.
+
+The result is intended for educational and demonstration purposes and is not an actual lending decision.
+
+## Machine Learning Models
+
+Three classification algorithms were evaluated:
 
 1. Logistic Regression
 2. Decision Tree Classifier
 3. Random Forest Classifier
 
-Logistic Regression was selected as the final model based on its overall evaluation performance.
+Logistic Regression was selected as the final model based on its evaluation performance.
 
-Methodology
+## Model Evaluation
 
-The project followed these major stages:
+The models were evaluated on a held-out test set containing 123 records.
 
-1. Data Collection: Loading the loan application dataset.
-2. Data Exploration: Examining the dataset structure, distributions and relationships between variables.
-3. Data Preprocessing: Preparing the data for machine learning, including handling relevant data quality issues.
-4. Feature Engineering: Transforming applicant information into suitable model inputs.
-5. Model Training: Training Logistic Regression, Decision Tree and Random Forest classifiers.
-6. Model Evaluation: Comparing the models using accuracy, precision, recall, F1-score and confusion matrices.
-7. Model Selection: Selecting Logistic Regression as the final model.
-8. Deployment: Developing an interactive application using Streamlit.
+| Model | Accuracy | Approval Precision | Approval Recall | Approval F1-score |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 86.18% | 84.00% | 98.82% | 90.81% |
+| Decision Tree | 73.98% | 81.93% | 80.00% | 80.95% |
+| Random Forest | 81.30% | 83.70% | 90.59% | 87.01% |
 
-Model Evaluation Results
+Logistic Regression achieved the highest accuracy and approval-class F1-score, so it was used for deployment.
 
-The models were evaluated on a held-out test set of 123 records.
+## Project Methodology
 
-Model| Accuracy| Approval Precision| Approval Recall| Approval F1-score
-Logistic Regression| 86.18%| 84.00%| 98.82%| 90.81%
-Decision Tree| 73.98%| 81.93%| 80.00%| 80.95%
-Random Forest| 81.30%| 83.70%| 90.59%| 87.01%
+1. Collected and loaded loan application data.
+2. Explored the dataset and variable distributions.
+3. Cleaned and preprocessed applicant information.
+4. Applied feature engineering and encoding techniques.
+5. Trained Logistic Regression, Decision Tree and Random Forest models.
+6. Compared model performance using accuracy, precision, recall, F1-score and confusion matrices.
+7. Selected Logistic Regression as the final model.
+8. Saved the trained model and deployed it with Streamlit.
 
-Selected Model: Logistic Regression
+## Technologies Used
 
-Logistic Regression achieved the highest accuracy and approval-class F1-score among the evaluated models.
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-learn
+- Joblib
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
 
-It was therefore selected for the deployed application.
+## Repository Structure
 
-Application Features
+```text
+credit-risk-prediction/
+├── app.py
+├── models/
+│   └── loan_eligibility_model.pkl
+├── notebooks/
+│   └── Loan_Eligibility_Credit_Risk_Prediction.ipynb
+├── requirements.txt
+└── README.md
+```
 
-- Interactive loan application input form.
-- Machine learning-based loan approval prediction.
-- Automated processing of applicant information.
-- Prediction results displayed through a Streamlit interface.
+## Run Locally
 
-Live Application
+### 1. Clone the repository
 
-"Launch the Loan Eligibility Prediction App" (https://loan-eligibility-credit-risk-prediction-5egtgl9y4iu72h6hqgr6u7.streamlit.app/)
+```bash
+git clone https://github.com/Zoey236/credit-risk-prediction.git
+cd credit-risk-prediction
+```
 
-Repository
+### 2. Install dependencies
 
-"View the GitHub Repository" (https://github.com/Excellight/loan-eligibility-credit-risk-prediction)
+```bash
+pip install -r requirements.txt
+```
 
-Limitations
+### 3. Start the application
 
-This project uses historical loan approval outcomes as its target variable. Consequently, the model learns patterns associated with previous approval decisions.
+```bash
+streamlit run app.py
+```
 
-It does not directly predict whether a borrower will repay a loan or default in the future because the dataset does not contain actual repayment or default outcomes.
+## Limitations
 
-The model's predictions should therefore be interpreted as estimates of historical loan approval patterns, not definitive measures of creditworthiness.
+- The model learns from historical loan approval outcomes rather than actual borrower repayment or default behaviour.
+- It is not an actual credit scoring system and should not be used as a definitive lending decision tool.
+- Predictions may reflect limitations or biases in the original dataset.
+- The dataset does not provide sufficient evidence of future loan repayment or default risk.
 
-The model may also reflect biases or limitations present in the original dataset.
+## Future Improvements
 
-Future Improvements
+- Use datasets containing actual repayment and default outcomes
+- Compare additional machine learning algorithms
+- Tune classification thresholds for different business requirements
+- Add prediction probabilities and explainable AI explanations
+- Include model and fairness monitoring
+- Improve the interface and accessibility
+- Add data validation and stronger error handling
 
-Potential improvements include:
+## Conclusion
 
-- Training with datasets containing actual loan repayment and default records.
-- Exploring additional machine learning algorithms.
-- Improving model evaluation and decision-threshold selection.
-- Enhancing the user interface and prediction explanations.
-- Introducing more comprehensive model monitoring and fairness evaluation.
+This project demonstrates an end-to-end supervised machine learning workflow, including data exploration, preprocessing, model comparison, evaluation and Streamlit deployment. It provides an accessible interface for estimating loan approval patterns from applicant information.
 
-Conclusion
-
-This project demonstrates the application of supervised machine learning to loan approval prediction. Through data preprocessing, exploratory analysis, model comparison and deployment, it provides a practical demonstration of how machine learning can support data-driven decision-making.
-
-Project Type: Machine Learning / Supervised Classification
-Application Framework: Streamlit
-Status: Completed and Deployed
+**Project Type:** Machine Learning / Supervised Classification  
+**Application Framework:** Streamlit  
+**Status:** Completed and Deployed
